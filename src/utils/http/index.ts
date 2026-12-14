@@ -170,7 +170,6 @@ class PureHttp {
       PureHttp.axiosInstance
         .request(config)
         .then((response: PureHttpResponseData) => {
-          console.log('response=====', response);
           const status = response.meta.status;
           switch (status) {
             case 0:

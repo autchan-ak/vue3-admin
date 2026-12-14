@@ -286,7 +286,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
   }
 
   function openDialog(row?: FormItemProps) {
-    const title = row?.id ? "修改" : "修改";
+    const title = row?.id ? "新增" : "新增";
     addDialog({
       title: `${title}用户`,
       props: {

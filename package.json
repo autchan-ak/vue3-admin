@@ -66,6 +66,7 @@
     "china-area-data": "^5.0.1",
     "cropperjs": "^1.6.2",
     "dayjs": "^1.11.13",
+    "docx-preview": "^0.4.1",
     "echarts": "^5.5.1",
     "el-table-infinite-scroll": "^3.0.6",
     "element-plus": "^2.8.5",

@@ -8,8 +8,7 @@ import { addDialog } from "@/components/ReDialog";
 import Wavesurfer from "@/components/wavesurfer/index.vue";
 import VideoPlayer from "./video.vue";
 import ViewPdf from "./pdf.vue";
-
-// import { downloadFile } from "@/api/upload";
+import ViewDocx from "./docx.vue";
 
 export function useSysFile(tableRef: Ref) {
   const form = reactive({
@@ -47,7 +46,8 @@ export function useSysFile(tableRef: Ref) {
     },
     {
       label: "文件类型",
-      prop: "mimetype"
+      prop: "ext"
+      // formatter: ({ ext }) => (ext ? String(ext).toUpperCase() : "")
     },
     {
       label: "文件大小",
@@ -164,6 +164,18 @@ export function useSysFile(tableRef: Ref) {
       }
     });
   }
+  /** 预览docx */
+  function onPreviewDocx(row: FileType) {
+    addDialog({
+      title: row.name,
+      hideFooter: true,
+      top: "10vh",
+      contentRenderer: () => ViewDocx,
+      props: {
+        url: row.url
+      }
+    });
+  }
   onMounted(() => {
     onSearch();
   });
@@ -178,6 +190,7 @@ export function useSysFile(tableRef: Ref) {
     resetForm,
     onbatchDel,
     onPreviewPdf,
+    onPreviewDocx,
     onPreviewAudio,
     onPreviewVideo,
     handleSizeChange,

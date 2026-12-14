@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import Sortable from "sortablejs";
 import Add from "@iconify-icons/ep/plus";
-import Eye from "@iconify-icons/ri/eye-line";
-import Delete from "@iconify-icons/ri/delete-bin-7-line";
 import type { UploadFile } from "element-plus";
-import draggable from "vuedraggable/src/vuedraggable";
-import { getKeyList, extractFields, downloadByData } from "@pureadmin/utils";
+import { getKeyList } from "@pureadmin/utils";
 import { message } from "@/utils/message";
 import { getToken, formatToken, getVisitorId } from "@/utils/auth";
 import { UploadFileResult, FileType } from "@/store/utils";
@@ -42,7 +38,7 @@ const props = defineProps({
   /** 上传文件大小限制  默认 1 MB */
   size: {
     type: Number,
-    default: 1
+    default: 10
   },
   /** 提示 默认：显示 */
   tip: {
@@ -75,7 +71,6 @@ const props = defineProps({
 watch(
   () => props.modelValue,
   value => {
-    console.log("value=====", value);
     fileList.value = value;
   },
   { deep: true }
@@ -118,7 +113,7 @@ function handleSuccess(res: UploadFileResult, file: UploadFile) {
     path: res.data.path
   });
   emit("update:modelValue", fileList.value);
-  props.success(res.data);
+  props.success(res);
 }
 /** 上传失败 */
 function handleError(err: any) {
@@ -131,12 +126,6 @@ function handleError(err: any) {
 }
 /** 大图预览 */
 const handlePictureCardPreview = (file: UploadFile) => {
-  console.log("file=====", file);
-  console.log("fileList=====", fileList);
-  console.log(
-    "fileList.value.findIndex(img => img.uid === file.uid)=====",
-    fileList.value.findIndex(img => img.uid === file.uid)
-  );
   curOpenImgIndex.value = fileList.value.findIndex(img => img.uid === file.uid);
   dialogVisible.value = true;
 };

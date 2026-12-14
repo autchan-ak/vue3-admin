@@ -4,7 +4,6 @@ import { getPickerShortcuts } from "@/utils/utils";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import ReFileUpload from "@/components/ReFileUpload";
 import Delete from "@iconify-icons/ep/delete";
-import Add from "@iconify-icons/ep/plus";
 import Refresh from "@iconify-icons/ep/refresh";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { message } from "@/utils/message";
@@ -26,6 +25,7 @@ const {
   onSearch,
   onbatchDel,
   onPreviewPdf,
+  onPreviewDocx,
   onPreviewAudio,
   onPreviewVideo,
   handleSizeChange,
@@ -34,7 +34,7 @@ const {
   handleCurrentChange
 } = useSysFile(tableRef);
 const onSuccess = (res: any) => {
-  message(res.message, { type: "success" });
+  message(res.meta.msg, { type: "success" });
   files.value = [];
   onSearch();
 };
@@ -55,6 +55,8 @@ const onSuccess = (res: any) => {
         <el-select v-model="form.ext" placeholder="文件类型" clearable>
           <el-option label="全部" value="" />
           <el-option label="图片" value="image" />
+          <el-option label="视频" value="video" />
+          <el-option label="音频" value="audio" />
         </el-select>
       </el-form-item>
       <el-form-item label="上传用户">
@@ -94,7 +96,6 @@ const onSuccess = (res: any) => {
           :showList="false"
           list-type="text"
           :tip="false"
-          :size="1"
           :success="onSuccess"
         >
           <el-button type="primary" plain>上传附件</el-button>
@@ -157,6 +158,9 @@ const onSuccess = (res: any) => {
             </template>
             <template v-else-if="['pdf'].includes(row.ext)">
               <el-button @click="onPreviewPdf(row)"> 预览 </el-button>
+            </template>
+            <template v-else-if="['docx'].includes(row.ext)">
+              <el-button @click="onPreviewDocx(row)"> 预览 </el-button>
             </template>
             <template
               v-else-if="
