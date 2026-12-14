@@ -10,6 +10,7 @@
 ### Nodejs
 
 后台使用node👉 [pure-node-serve](https://gitee.com/todpole/pure-node-serve)
+后台使用nestjs👉 [pure-nestjs-serve](https://gitee.com/todpole/pure-nestjs-serve)
 
 ## 预览
 
