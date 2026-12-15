@@ -1,9 +1,6 @@
 import { ref } from "vue";
 import { getConfig } from "@/config";
 import { useLayout } from "./useLayout";
-import { removeToken } from "@/utils/auth";
-import { routerArrays } from "@/layout/types";
-import { router, resetRouter } from "@/router";
 import type { themeColorsType } from "../types";
 import { useAppStoreHook } from "@/store/modules/app";
 import { useGlobal, storageLocal } from "@pureadmin/utils";
@@ -14,6 +11,7 @@ import {
   lighten,
   toggleTheme
 } from "@pureadmin/theme/dist/browser-utils";
+import { useUserStoreHook } from "@/store/modules/user";
 
 export function useDataThemeChange() {
   const { layoutTheme, layout } = useLayout();
@@ -117,7 +115,6 @@ export function useDataThemeChange() {
 
   /** 清空缓存并返回登录页 */
   function onReset() {
-    removeToken();
     storageLocal().clear();
     const { Grey, Weak, MultiTagsCache, EpThemeColor, Layout } = getConfig();
     useAppStoreHook().setLayout(Layout);
@@ -125,9 +122,7 @@ export function useDataThemeChange() {
     useMultiTagsStoreHook().multiTagsCacheChange(MultiTagsCache);
     toggleClass(Grey, "html-grey", document.querySelector("html"));
     toggleClass(Weak, "html-weakness", document.querySelector("html"));
-    router.push("/login");
-    useMultiTagsStoreHook().handleTags("equal", [...routerArrays]);
-    resetRouter();
+    useUserStoreHook().logOut();
   }
 
   return {
