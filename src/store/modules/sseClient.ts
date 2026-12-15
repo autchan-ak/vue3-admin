@@ -7,7 +7,7 @@ export const useSseClientStore = defineStore({
   state: (): SseTpye => ({ seeClient: null }),
   actions: {
     connect() {
-      this.seeClient = new SSEClient(`/api/sse`);
+      this.seeClient = new SSEClient(`/api/private/sse`);
       this.seeClient.connect();
     },
     disconnect() {

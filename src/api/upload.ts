@@ -17,5 +17,5 @@ export function upload(data) {
  * 文件下载
  */
 export function downloadFile(path: string) {
-  return http.get(`/api/public/v1/getFiles/download?path=${path}`);
+  return http.get(`/api/private/public/v1/getFiles/download?path=${path}`);
 }
